@@ -35,7 +35,9 @@ class AdminDeploymentsPage extends StatelessWidget {
                 selected: filter == value,
                 onSelected: (_) => onFilterChanged(value),
                 selectedColor: pine,
-                labelStyle: TextStyle(color: filter == value ? Colors.white : ink),
+                labelStyle: TextStyle(
+                  color: filter == value ? Colors.white : ink,
+                ),
                 showCheckmark: false,
               ),
             )

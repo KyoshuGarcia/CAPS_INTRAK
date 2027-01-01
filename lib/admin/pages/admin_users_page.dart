@@ -26,7 +26,10 @@ class AdminUsersPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final matchingCategories = _categories
-        .where((category) => category.name.toLowerCase().contains(query.toLowerCase()))
+        .where(
+          (category) =>
+              category.name.toLowerCase().contains(query.toLowerCase()),
+        )
         .toList();
 
     return Column(

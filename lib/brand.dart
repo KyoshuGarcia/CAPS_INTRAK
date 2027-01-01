@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-const pine = Color(0xff073f33);
-const ink = Color(0xff132e26);
-const muted = Color(0xff52685e);
-const paper = Color(0xfffafbfa);
+const pine = Color(0xff182d25);
+const ink = Color(0xff18241f);
+const muted = Color(0xff728078);
+const paper = Colors.white;
 const gold = Color(0xffffce56);
 
 class Brand extends StatelessWidget {
@@ -23,7 +23,7 @@ class Brand extends StatelessWidget {
             child: Transform.scale(
               scale: 1.3,
               child: Image.asset(
-                'assets/brand/intrak.jpg',
+                'assets/brand/intrak-mark.jpg',
                 excludeFromSemantics: true,
               ),
             ),
@@ -31,11 +31,11 @@ class Brand extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         const Text(
-          'INTRAK',
+          'intrak',
           style: TextStyle(
-            fontSize: 19,
-            fontWeight: FontWeight.w900,
-            letterSpacing: 1.1,
+            fontSize: 30,
+            fontWeight: FontWeight.w500,
+            letterSpacing: -1.3,
             color: pine,
           ),
         ),

@@ -1,6 +1,18 @@
-# intrak
+# INTRAK
 
-A new Flutter project.
+Flutter mobile internship management application.
+
+Authentication uses Supabase. Before running, follow
+[authentication setup](docs/AUTH_SETUP.md) to configure the backend, apply the
+account-access migration, and enable verification email delivery. Demo login
+bypasses have been removed.
+
+See [student UI coverage](docs/STUDENT_UI.md) for the screen map and which
+internship features still use illustrative data.
+
+The animated launch experience is implemented entirely in Flutter/Dart. See
+[splash implementation and integration](docs/SPLASH_IMPLEMENTATION.md) for its
+assets, folder structure, startup progress, accessibility, and navigation.
 
 ## Getting Started
 

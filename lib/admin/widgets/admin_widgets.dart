@@ -94,10 +94,7 @@ class AdminListItem extends StatelessWidget {
         trailing: status == null
             ? const Icon(Icons.chevron_right, size: 20)
             : Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 6,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                 decoration: BoxDecoration(
                   color: status == 'Pending'
                       ? const Color(0xfffff0b7)

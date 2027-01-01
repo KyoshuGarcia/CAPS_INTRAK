@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intrak/admin.dart';
+import 'package:intrak/account_access.dart';
+import 'package:intrak/auth/auth_controller.dart';
+
+import 'auth_test_support.dart';
 
 void main() {
+  setUp(
+    () => AuthController.instance = SignedInTestController(
+      AccountRole.administrator,
+    ),
+  );
+  tearDown(() => AuthController.instance.dispose());
   Future<void> launchDashboard(WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;

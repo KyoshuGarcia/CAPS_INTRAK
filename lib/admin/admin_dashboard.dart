@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../brand.dart';
+import '../account_access.dart';
+import '../auth/access_guard.dart';
+import '../shared/ui.dart';
 import 'models/admin_deployment.dart';
 import 'pages/admin_deployments_page.dart';
 import 'pages/admin_more_page.dart';
@@ -147,160 +150,89 @@ class _AdminDashboardState extends State<AdminDashboard> {
       onAddDeployment: _addDeployment,
       onShowDetail: _showDetail,
     ),
-    3 => AdminReportsPage(
-      deployments: _deployments,
-      onShowDetail: _showDetail,
-    ),
+    3 => AdminReportsPage(deployments: _deployments, onShowDetail: _showDetail),
     _ => AdminMorePage(
       onOpenDeployments: _showDeployments,
       onOpenFaculty: _showFacultyUsers,
       onOpenReports: () => setState(() => _selectedTab = 3),
       onShowDetail: _showDetail,
-      onSignOut: () => Navigator.of(context).pop(),
+      onSignOut: () => signOutAndReturn(context),
     ),
   };
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    extendBody: true,
-    backgroundColor: const Color(0xfff4f6f5),
-    appBar: AppBar(
-      backgroundColor: pine,
-      foregroundColor: Colors.white,
-      automaticallyImplyLeading: false,
-      toolbarHeight: 72,
-      title: _selectedTab == 0
-          ? const Text(
-              'INTRAK',
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.5,
-                color: gold,
-              ),
-            )
-          : Text(
-              _tabs[_selectedTab],
-              style: const TextStyle(fontWeight: FontWeight.w800),
-            ),
-      actions: _selectedTab == 0
-          ? [
-              IconButton(
-                tooltip: 'Notifications',
-                onPressed: () => _showDetail(
-                  'Notifications',
-                  'Juan Dela Cruz · Deployment approved\nCarlos Reyes · New report submitted',
+  Widget build(BuildContext context) => AccessGuard(
+    role: AccountRole.administrator,
+    child: Scaffold(
+      extendBody: true,
+      backgroundColor: const Color(0xfff4f6f5),
+      appBar: AppBar(
+        backgroundColor: pine,
+        foregroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 72,
+        title: _selectedTab == 0
+            ? const Text(
+                'INTRAK',
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.5,
+                  color: gold,
                 ),
-                icon: const Badge(child: Icon(Icons.notifications_outlined)),
+              )
+            : Text(
+                _tabs[_selectedTab],
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
-              Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: IconButton(
-                  tooltip: 'Admin profile',
+        actions: _selectedTab == 0
+            ? [
+                IconButton(
+                  tooltip: 'Notifications',
                   onPressed: () => _showDetail(
-                    'Administrator',
-                    'INTRAK administrator workspace\nDesign preview with sample data',
+                    'Notifications',
+                    'Juan Dela Cruz · Deployment approved\nCarlos Reyes · New report submitted',
                   ),
-                  icon: const CircleAvatar(
-                    radius: 17,
-                    backgroundColor: Color(0xffe4eddf),
-                    child: Text(
-                      'A',
-                      style: TextStyle(
-                        color: pine,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  icon: const Badge(child: Icon(Icons.notifications_outlined)),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16),
+                  child: IconButton(
+                    tooltip: 'Admin profile',
+                    onPressed: () => _showDetail(
+                      'Administrator',
+                      'INTRAK administrator workspace\nDesign preview with sample data',
                     ),
-                  ),
-                ),
-              ),
-            ]
-          : null,
-    ),
-    body: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 600),
-        child: ListView(
-          key: ValueKey(_selectedTab),
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 130),
-          children: [_selectedPage()],
-        ),
-      ),
-    ),
-    bottomNavigationBar: SafeArea(
-      minimum: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-      child: Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: const Color(0xffe0e8e2)),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x23002b16),
-                  blurRadius: 24,
-                  offset: Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(7),
-              child: Row(
-                children: List.generate(
-                  _tabs.length,
-                  (index) => Expanded(
-                    child: Semantics(
-                      selected: _selectedTab == index,
-                      button: true,
-                      label: _tabs[index],
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(26),
-                        onTap: () => setState(() => _selectedTab = index),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          decoration: BoxDecoration(
-                            color: _selectedTab == index
-                                ? pine
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(26),
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                _icons[index],
-                                color: _selectedTab == index
-                                    ? Colors.white
-                                    : muted,
-                                size: 23,
-                              ),
-                              const SizedBox(height: 4),
-                              FittedBox(
-                                child: Text(
-                                  _tabs[index],
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w600,
-                                    color: _selectedTab == index
-                                        ? Colors.white
-                                        : muted,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                    icon: const CircleAvatar(
+                      radius: 17,
+                      backgroundColor: Color(0xffe4eddf),
+                      child: Text(
+                        'A',
+                        style: TextStyle(
+                          color: pine,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ),
+              ]
+            : null,
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: ListView(
+            key: ValueKey(_selectedTab),
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 130),
+            children: [_selectedPage()],
           ),
         ),
+      ),
+      bottomNavigationBar: FloatingNav(
+        labels: _tabs,
+        icons: _icons,
+        selected: _selectedTab,
+        onSelected: (index) => setState(() => _selectedTab = index),
       ),
     ),
   );

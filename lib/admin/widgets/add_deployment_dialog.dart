@@ -53,17 +53,13 @@ class _AddDeploymentDialogState extends State<AddDeploymentDialog> {
             TextFormField(
               controller: _internCountController,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Number of interns',
-              ),
+              decoration: const InputDecoration(labelText: 'Number of interns'),
               validator: (value) => (int.tryParse(value ?? '') ?? 0) <= 0
                   ? 'Enter a positive whole number.'
                   : null,
             ),
             const SizedBox(height: 16),
-            const Text(
-              'This preview keeps new deployments for this session.',
-            ),
+            const Text('This preview keeps new deployments for this session.'),
           ],
         ),
       ),
